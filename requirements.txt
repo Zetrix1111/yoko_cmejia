@@ -1,4 +1,0 @@
-# Las funciones actuales solo usan la stdlib (urllib + json), por eso este archivo
-# está vacío. Cuando integres Anthropic, descomenta:
-#
-# anthropic>=0.40.0

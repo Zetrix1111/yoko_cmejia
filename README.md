@@ -52,13 +52,13 @@ components/
   ui/                 # button, tooltip (shadcn)
 public/
   logo.png            # logo Yoko
-requirements.txt      # dependencias Python (vacío por ahora; descomenta `anthropic` cuando lo uses)
+pyproject.toml        # dependencias Python (vacío por ahora; agrega `anthropic` cuando lo uses)
 vercel.json           # configura runtime python3.12 para api/*.py
 ```
 
 ## Integrar Anthropic en el futuro
 
-1. Descomenta `anthropic>=0.40.0` en `requirements.txt`.
+1. En `pyproject.toml`, cambia `dependencies = []` por `dependencies = ["anthropic>=0.40.0"]`.
 2. Agrega `ANTHROPIC_API_KEY` a `.env.local` y al dashboard de Vercel.
 3. Edita `api/chat.py` para llamar al SDK en lugar (o además) del webhook de Make:
 

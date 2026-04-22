@@ -1,0 +1,11 @@
+[project]
+name = "yoko-cmejia-api"
+version = "0.1.0"
+description = "Funciones serverless en Python para Yoko (login Airtable, proxy Make, upload)."
+requires-python = ">=3.12"
+
+# Las funciones actuales solo usan la stdlib (urllib + json),
+# por eso esta lista está vacía. Cuando integres Anthropic, añade:
+#
+# dependencies = ["anthropic>=0.40.0"]
+dependencies = []
