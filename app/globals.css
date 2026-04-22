@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter, "Inter"), system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --animate-shimmer: shimmer-sweep var(--shimmer-duration, 1000ms) linear
+    infinite both;
+  @keyframes shimmer-sweep {
+    from {
+      background-position: 150% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+}
+
+:root {
+  --radius: 1.25rem;
+
+  /* MD3 — paleta rosewood Yoko */
+  --md-bg: #fdfbf7;
+  --md-surface: #ffffff;
+  --md-surface-variant: #f3efea;
+  --md-surface-container: #ede8e3;
+  --md-primary: #c5737a;
+  --md-primary-hover: #a85a61;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #f7ebeb;
+  --md-on-primary-container: #3d1f22;
+  --md-on-surface: #3d3935;
+  --md-on-surface-variant: #8a8379;
+  --md-outline: rgba(0, 0, 0, 0.05);
+  --md-outline-variant: rgba(0, 0, 0, 0.1);
+  --md-state-hover: rgba(197, 115, 122, 0.08);
+  --md-state-pressed: rgba(197, 115, 122, 0.12);
+  --md-success: #059669;
+  --md-error: #b3261e;
+
+  /* Mapeo a tokens shadcn/assistant-ui */
+  --background: var(--md-bg);
+  --foreground: var(--md-on-surface);
+  --card: var(--md-surface);
+  --card-foreground: var(--md-on-surface);
+  --popover: var(--md-surface);
+  --popover-foreground: var(--md-on-surface);
+  --primary: var(--md-primary);
+  --primary-foreground: var(--md-on-primary);
+  --secondary: var(--md-surface-variant);
+  --secondary-foreground: var(--md-on-surface);
+  --muted: var(--md-primary-container);
+  --muted-foreground: var(--md-on-surface-variant);
+  --accent: var(--md-surface-variant);
+  --accent-foreground: var(--md-on-surface);
+  --destructive: var(--md-error);
+  --border: var(--md-outline-variant);
+  --input: var(--md-outline-variant);
+  --ring: var(--md-primary);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--md-bg);
+    color: var(--md-on-surface);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--md-surface-variant);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--md-surface-container);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--md-outline);
+    border-radius: 28px;
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.03),
+      0 8px 32px rgba(0, 0, 0, 0.04);
+  }
+}
+
+/* Animaciones Yoko */
+@keyframes yoko-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes yoko-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes yoko-bounce {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-yoko-fade {
+  animation: yoko-fade-in 0.3s ease-out forwards;
+}
+.animate-yoko-slide {
+  animation: yoko-slide-in-right 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
